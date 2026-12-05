@@ -204,7 +204,7 @@ body:before{content:"";position:fixed;left:0;top:0;width:2px;height:2px;border-r
 
 <canvas id="fx"></canvas>
 
-<script src="cartas.js?v=1"></script>
+<script src="cartas.js?v=3"></script>
 <script>window.NosCard=window.NosCard||{stub:1,CARDS:{},face:()=>'',mini:()=>'',view:()=>({S:{},tween:()=>Promise.resolve(),destroy(){}}),E:{}};</script>
 <script>
 // ====== CONFIGURA AQUÍ ======
@@ -335,7 +335,7 @@ PTS.forEach(([x,y],k)=>{
 
 // bolas abiertas (se guardan en el celular) y bola de hoy
 const LS='adviento_abiertas_'+YEAR;
-if(location.hash==='#reset'){try{localStorage.removeItem(LS)}catch(e){}try{const o=JSON.parse(localStorage.getItem('nos-cartas')||'{}');delete o.rh01;localStorage.setItem('nos-cartas',JSON.stringify(o))}catch(e){}}
+if(location.hash==='#reset'){try{localStorage.removeItem(LS)}catch(e){}try{const o=JSON.parse(localStorage.getItem('nos-cartas')||'{}');['rh01','rh02','rh03'].forEach(k=>delete o[k]);localStorage.setItem('nos-cartas',JSON.stringify(o))}catch(e){}}
 let DONE=[];try{DONE=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){}
 function saveDone(){try{localStorage.setItem(LS,JSON.stringify(DONE))}catch(e){}}
 function hoyN(){
@@ -391,7 +391,7 @@ function closeAll(){
   if(b&&wasOpen){
     const n=[...stage.querySelectorAll('.ball')].indexOf(b)+1;
     if(!DONE.includes(n)){DONE.push(n);saveDone()}
-    if(n===CARTA.dia&&!cartaGuardada())setTimeout(cartaShow,1150);
+    {const cd=cartaDe(n);if(cd&&!cartaGuardada(cd.id))setTimeout(()=>{CARTA=cd;cartaShow()},1150)}
     setTimeout(()=>{b.classList.remove('lit');refreshBalls()},1000);
   }
   setTimeout(()=>{stage.style.transform='none';s3.classList.remove('zoomed');$('back').style.display='none';cur=null;opened=false},wasOpen?900:0);
@@ -490,15 +490,17 @@ for(let i=0;i<170;i++)st.push({x:Math.random(),y:Math.random(),r:Math.random()*1
   requestAnimationFrame(stars);
 })();
 
-// ====== CARTA SORPRESA DEL DÍA 3 ======
+// ====== CARTAS SORPRESA (días 3, 6 y 8) ======
 // Se guarda en la colección de quien la tome. Se comparte con "Nuestro rincón" por la base de datos
 // y también por el almacenamiento del navegador (clave 'nos-cartas', mismo dominio de github.io).
-const CARTA={id:'rh01',dia:3};
+const CARTAS=[{id:'rh01',dia:3},{id:'rh02',dia:6},{id:'rh03',dia:8}]; // una carta por día; se guardan en la colección de quien la tome
+let CARTA=CARTAS[0];
+const cartaDe=n=>CARTAS.find(c=>c.dia===n);
 const LSN='nos-cartas';
 const FBC={apiKey:"AIzaSyCWlMSeGcT3PHzmVFv7ltcOF3VV5lUOuKg",authDomain:"nuestro-rincon-7ffcc.firebaseapp.com",projectId:"nuestro-rincon-7ffcc",storageBucket:"nuestro-rincon-7ffcc.firebasestorage.app",messagingSenderId:"736123380069",appId:"1:736123380069:web:2e36c76d45ffcec187818c"};
 const CN={e:'Ella',y:'Él'};
 const quien=()=>{try{const m=localStorage.getItem('nos-me');return m==='e'||m==='y'?m:null}catch(e){return null}};
-const cartaGuardada=()=>{try{return !!JSON.parse(localStorage.getItem(LSN)||'{}')[CARTA.id]}catch(e){return false}};
+const cartaGuardada=(id=CARTA.id)=>{try{return !!JSON.parse(localStorage.getItem(LSN)||'{}')[id]}catch(e){return false}};
 let cartaOn=0,cartaCtl=null;
 function fbLoad(){return new Promise((ok,no)=>{
   if(window.firebase&&firebase.firestore)return ok();
