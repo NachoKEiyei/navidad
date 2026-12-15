@@ -204,7 +204,7 @@ body:before{content:"";position:fixed;left:0;top:0;width:2px;height:2px;border-r
 
 <canvas id="fx"></canvas>
 
-<script src="cartas.js?v=4"></script>
+<script src="cartas.js?v=5"></script>
 <script>window.NosCard=window.NosCard||{stub:1,CARDS:{},face:()=>'',mini:()=>'',view:()=>({S:{},tween:()=>Promise.resolve(),destroy(){}}),E:{}};</script>
 <script>
 // ====== CONFIGURA AQUÍ ======
@@ -335,7 +335,7 @@ PTS.forEach(([x,y],k)=>{
 
 // bolas abiertas (se guardan en el celular) y bola de hoy
 const LS='adviento_abiertas_'+YEAR;
-if(location.hash==='#reset'){try{localStorage.removeItem(LS)}catch(e){}try{const o=JSON.parse(localStorage.getItem('nos-cartas')||'{}');['rh01','rh02','rh03','rh04'].forEach(k=>delete o[k]);localStorage.setItem('nos-cartas',JSON.stringify(o))}catch(e){}}
+if(location.hash==='#reset'){try{localStorage.removeItem(LS)}catch(e){}try{const o=JSON.parse(localStorage.getItem('nos-cartas')||'{}');['rh01','rh02','rh03','rh04','rh05'].forEach(k=>delete o[k]);localStorage.setItem('nos-cartas',JSON.stringify(o))}catch(e){}}
 let DONE=[];try{DONE=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){}
 function saveDone(){try{localStorage.setItem(LS,JSON.stringify(DONE))}catch(e){}}
 function hoyN(){
@@ -490,10 +490,10 @@ for(let i=0;i<170;i++)st.push({x:Math.random(),y:Math.random(),r:Math.random()*1
   requestAnimationFrame(stars);
 })();
 
-// ====== CARTAS SORPRESA (días 3, 6, 8 y 14) ======
+// ====== CARTAS SORPRESA (días 3, 6, 8, 14 y 16) ======
 // Se guarda en la colección de quien la tome. Se comparte con "Nuestro rincón" por la base de datos
 // y también por el almacenamiento del navegador (clave 'nos-cartas', mismo dominio de github.io).
-const CARTAS=[{id:'rh01',dia:3},{id:'rh02',dia:6},{id:'rh03',dia:8},{id:'rh04',dia:14}]; // una carta por día; se guardan en la colección de quien la tome
+const CARTAS=[{id:'rh01',dia:3},{id:'rh02',dia:6},{id:'rh03',dia:8},{id:'rh04',dia:14},{id:'rh05',dia:16}]; // una carta por día; se guardan en la colección de quien la tome
 let CARTA=CARTAS[0];
 const cartaDe=n=>CARTAS.find(c=>c.dia===n);
 const LSN='nos-cartas';
